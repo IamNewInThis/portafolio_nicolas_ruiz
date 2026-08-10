@@ -1,52 +1,10 @@
 import { useParams } from 'react-router-dom';
 
 const projectDetails = {
-    "web": {
-        "next_commerce": {
-            title: "Ecommerce Next",
-            description: "Una tienda web desarrollada con Next.js, MongoDB y S3, con autenticación Google y administración de bodega para productos, categorías y marcas.",
-            videoUrl:"https://player.vimeo.com/video/1040060544?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
-            technologies: [
-                { name: "Next.js", imageUrl: "https://cdn.worldvectorlogo.com/logos/next-js.svg", colorClass: "nextjs" },
-                { name: "MongoDB", imageUrl: "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg", colorClass: "mongodb" },
-            ],
-            links: {
-                github: "https://github.com/IamNewInThis/Ecommerce-Next-Cliente",
-            },
-            type: "Aplicación Web Full Stack",
-            category: "Aplicaciones Web"
-        },
-        "redux_crud": {
-            title: "CRUD con Redux",
-            description: "Este proyecto es un CRUD de gestión de tareas, utilizando Redux como gestor de estado. La aplicación permite a usuarios agregar tareas, editarlas o eliminarlas.",
-            videoUrl: "https://player.vimeo.com/video/1040065233?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
-            technologies: [
-                { name: "React", imageUrl: "https://cdn.worldvectorlogo.com/logos/react-2.svg", colorClass: "react" },
-                { name: "Redux", imageUrl: "https://raw.githubusercontent.com/reduxjs/redux/master/logo/logo.png", colorClass: "redux" },
-            ],
-            links: {
-                github: "https://github.com/IamNewInThis/react-redux-task",
-            },
-            type: "Aplicación Frontend",
-            category: "Aplicaciones Web"
-        },
-        "angular_login": {
-            title: "Login con Angular y Supabase",
-            description: "Task Manager es una aplicación desarrollada con Angular y Supabase para organizar y gestionar tareas de manera eficiente. Cuenta con una funcionalidad de inicio de sesión totalmente operativa, que permite a los usuarios autenticarse de forma segura utilizando Supabase como backend.",
-            videoUrl: "https://player.vimeo.com/video/1040068868?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
-            technologies: [
-                { name: "Angular", imageUrl: "https://angular.io/assets/images/logos/angular/angular.svg", colorClass: "angular" },
-                { name: "Supabase", imageUrl: "https://styles.redditmedia.com/t5_47da3l/styles/communityIcon_8wbqkp0rozjd1.jpg?format=pjpg&s=70862eec9c29aa0c25f2a6b9e708698dd03474e5", colorClass: "supabase" },
-            ],
-            links: {
-                github: "https://github.com/IamNewInThis/task_manager",
-            },
-            type: "Aplicación Full Stack",
-            category: "Aplicaciones Web"
-        },
-        "spotify_convert": {
+    web: {
+        spotify_convert: {
             title: "Spotify Convert",
-            description: "Spotify Convert es una aplicación web que automatiza la creación de playlists en YouTube basadas en playlists de Spotify, eliminando la necesidad de buscar y transferir canciones manualmente.",
+            description: "Aplicación web que automatiza la creación de playlists en YouTube a partir de playlists de Spotify, evitando la búsqueda y transferencia manual de canciones.",
             videoUrl: "https://player.vimeo.com/video/1066336522?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
             technologies: [
                 { name: "React", imageUrl: "https://cdn.worldvectorlogo.com/logos/react-2.svg", colorClass: "react" },
@@ -59,27 +17,11 @@ const projectDetails = {
             type: "Integración de APIs",
             category: "Aplicaciones Web"
         },
-        "nextjs_chat": {
-            title: "NextJS Chat",
-            description: "NextJS Chat es una aplicación de chat en tiempo real desarrollada con Next.js y Supabase, permitiendo a los usuarios comunicarse instantáneamente en chats privados.",
-            videoUrl: "https://player.vimeo.com/video/1161974146?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
-            technologies: [
-                { name: "Next.js", imageUrl: "https://cdn.worldvectorlogo.com/logos/next-js.svg", colorClass: "nextjs" },
-                { name: "Supabase", imageUrl: "https://styles.redditmedia.com/t5_47da3l/styles/communityIcon_8wbqkp0rozjd1.jpg?format=pjpg&s=70862eec9c29aa0c25f2a6b9e708698dd03474e5", colorClass: "supabase" },
-                { name: "Tailwind CSS", imageUrl: "https://cdn.worldvectorlogo.com/logos/tailwindcss.svg", colorClass: "tailwind" },
-            ],
-            links: {
-                github: "https://github.com/IamNewInThis/Next-Chat-Copilot",
-                host: "https://next-chat-copilot.vercel.app/"
-            },
-            type: "Aplicación en Tiempo Real",
-            category: "Aplicaciones Web"
-        },
     },
     erp: {
         toolhaus: {
             title: "ToolHaus",
-            description: "El módulo Toolhaus permite gestionar el préstamo de herramientas, permitiendo a los usuarios realizar solicitudes, reservar, devolver y enviar herramientas a mantenimiento. Incluye control de obras, usuarios solicitantes y estados de las herramientas.",
+            description: "Módulo para gestionar el préstamo de herramientas: solicitudes, reservas, devoluciones, mantenimiento, obras y estados de las herramientas.",
             videoUrl: "https://player.vimeo.com/video/1040077992?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
             technologies: [
                 { name: "Python", imageUrl: "https://cdn.worldvectorlogo.com/logos/python-5.svg", colorClass: "python" },
@@ -89,29 +31,15 @@ const projectDetails = {
             type: "Módulo ERP",
             category: "Odoo"
         },
-        purchase_solicitudes: {
-            title: "Purchase Solicitudes",
-            description: "Módulo de Odoo que extiende el flujo de compras para permitir que cualquier usuario cree solicitudes de materiales o servicios, gestionando un control externo a las requisiciones estándar y facilitando la trazabilidad de las solicitudes.",
-            videoUrl: "",
-            technologies: [
-                { name: "Odoo", imageUrl: "https://cdn.worldvectorlogo.com/logos/odoo.svg", colorClass: "odoo" },
-                { name: "Python", imageUrl: "https://cdn.worldvectorlogo.com/logos/python-5.svg", colorClass: "python" },
-                { name: "XML", imageUrl: "https://cdn.worldvectorlogo.com/logos/xml-2.svg", colorClass: "xml" },
-            ],
-            links: {},
-            type: "Módulo ERP",
-            category: "Odoo"
-        },
         sii_comparacion_factura: {
             title: "SII Comparación factura",
-            description: "Submódulo para contabilidad que agrega un menú donde se pueden subir archivos CSV descargados del SII. Cuando se procesan estos archivos, el sistema indica cuáles facturas faltan por ingresar al sistema.",
+            description: "Submódulo contable que procesa archivos CSV descargados del SII e identifica las facturas que aún faltan por registrar en Odoo.",
             videoUrl: "https://player.vimeo.com/video/1098370366?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479",
             technologies: [
                 { name: "Odoo", imageUrl: "https://cdn.worldvectorlogo.com/logos/odoo.svg", colorClass: "odoo" },
                 { name: "Python", imageUrl: "https://cdn.worldvectorlogo.com/logos/python-5.svg", colorClass: "python" },
                 { name: "XML", imageUrl: "https://cdn.worldvectorlogo.com/logos/xml-2.svg", colorClass: "xml" },
             ],
-            links: {},
             type: "Módulo ERP",
             category: "Odoo"
         },
