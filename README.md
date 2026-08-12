@@ -1,101 +1,34 @@
-# Portafolio Nicolas Ruiz
+# Portafolio Nicolás Ruiz
 
-Este es mi portafolio personal desarrollado con React.js, que muestra mis proyectos, habilidades y experiencia profesional.
+Portafolio personal construido con **Astro** + **Tailwind CSS v4** (pnpm). Migración en curso desde la versión anterior en Create React App (respaldada en `legacy/`).
 
-## 🚀 Despliegue
+## Comandos
 
-### Opción 1: GitHub Pages
+- `pnpm dev` — servidor de desarrollo en `localhost:4321`
+- `pnpm build` — build de producción en `dist/`
+- `pnpm preview` — previsualiza el build localmente
+- `pnpm check` — type-check con `astro check` (si se queda sin memoria: `NODE_OPTIONS="--max-old-space-size=4096"`)
+- `pnpm astro add <integración>` — agrega integraciones de Astro
 
-#### Pasos para desplegar en GitHub Pages:
+Nota: pnpm se instaló a nivel de usuario (`~/.local/share/pnpm`); si el comando no aparece, exporta `PATH="$HOME/.local/share/pnpm/bin:$PATH"`.
 
-1. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
+## Estructura
 
-2. **Compilar el proyecto:**
-   ```bash
-   npm run build
-   ```
-   Este comando creará una carpeta `build` con los archivos optimizados para producción.
+- `src/pages/index.astro` — portada (secciones: hero, métricas, proyectos, enfoque, stack, contacto).
+- `src/pages/proyectos/[slug].astro` — página de detalle por proyecto.
+- `src/data/cases.ts` — única fuente de datos de los proyectos destacados (Forja, Lumi y Picada App). Los contenidos se mantienen separados de los componentes.
+- `src/data/site.ts` — enlaces, métricas y stack agrupado por dominio.
+- `src/styles/global.css` — tema del diseño "Technical Archive" (tokens de color, tipografía y espaciado vía `@theme` de Tailwind v4, además de clases de componente). El nombre de cada token genera utilidades (p.ej. `--color-background` → `bg-background`, `--text-display-lg` → `text-display-lg`).
+- `Diseño Portafolio/inicio_v2/` — diseño de referencia: `DESIGN.md` (sistema) y `code.html` (mockup estático de la portada).
+- `legacy/` — versión anterior en Create React App (no forma parte del build).
 
-3. **Desplegar a GitHub Pages:**
-   ```bash
-   npm run deploy
-   ```
-   Este comando:
-   - Ejecuta automáticamente `npm run build` (predeploy)
-   - Sube los archivos de la carpeta `build` a la rama `gh-pages`
-   - Hace el sitio disponible en: https://IamNewInThis.github.io/portafolio_nicolas_ruiz
+## Convenciones
 
-### Opción 2: Vercel
+- Sitio en español (`<html lang="es">`). No mezclar etiquetas EN/ES.
+- Todo el contenido de proyectos se mantiene en `src/data/cases.ts`; no duplicar datos en componentes.
+- Forja, Lumi y Picada App usan portadas locales; la portada de Picada está compuesta a partir de sus capturas reales.
 
-#### Pasos para desplegar en Vercel:
+## Despliegue en Vercel
 
-**IMPORTANTE:** Antes de desplegar en Vercel, asegúrate de que en [package.json](package.json) el `homepage` esté configurado como `"homepage": "/"` (ya está configurado).
-
-1. **Instalar Vercel CLI (primera vez):**
-   ```bash
-   npm install -g vercel
-   ```
-
-2. **Iniciar sesión en Vercel:**
-   ```bash
-   vercel login
-   ```
-
-3. **Desplegar:**
-   ```bash
-   npm run deploy:vercel
-   ```
-   O simplemente:
-   ```bash
-   vercel --prod
-   ```
-
-**Cambiar entre GitHub Pages y Vercel:**
-- **Para GitHub Pages:** En `package.json`, cambia `"homepage": "/"` a `"homepage": "https://IamNewInThis.github.io/portafolio_nicolas_ruiz"`
-- **Para Vercel:** Usa `"homepage": "/"` (configuración actual)
-
-**Nota sobre las advertencias:** Las advertencias de dependencias deprecadas que ves son normales y provienen de `react-scripts`. No afectan el funcionamiento del sitio. Se resolverán cuando React actualice a `react-scripts` 6.x en el futuro.
-
-### Comandos disponibles:
-
-- `npm start` - Ejecuta la aplicación en modo desarrollo
-- `npm run build` - Compila la aplicación para producción
-- `npm test` - Ejecuta las pruebas
-- `npm run deploy` - Despliega la aplicación a GitHub Pages
-- `npm run deploy:vercel` - Despliega la aplicación a Vercel
-
-## 🛠️ Tecnologías utilizadas
-
-- React.js
-- React Bootstrap
-- React Router DOM
-- React Multi Carousel
-- Font Awesome
-- Bootstrap
-- Express.js (para el backend del formulario de contacto)
-- Nodemailer (para el envío de emails)
-
-## 📝 Notas importantes
-
-- El proyecto está configurado para desplegarse en GitHub Pages
-- La URL base está configurada como `/portafolio_nicolas_ruiz/`
-- Los archivos estáticos se encuentran en la carpeta `build` después de compilar
-- **Rutas directas**: Se incluye un archivo `404.html` que maneja las rutas directas de React Router en GitHub Pages
-- **HashRouter**: Se usa HashRouter para compatibilidad con GitHub Pages
-- **URLs**: Las URLs funcionan tanto con hash (`/#/projects/web/redux_crud`) como sin hash (`/projects/web/redux_crud`) gracias al sistema de redirección
-
-### 🔗 Ejemplos de URLs válidas:
-- Página principal: `https://IamNewInThis.github.io/portafolio_nicolas_ruiz/`
-- Con hash: `https://IamNewInThis.github.io/portafolio_nicolas_ruiz/#/projects/web/redux_crud`
-- Sin hash: `https://IamNewInThis.github.io/portafolio_nicolas_ruiz/projects/web/redux_crud` (se redirige automáticamente)
-
-## 🔧 Configuración
-
-El archivo `package.json` incluye:
-- **homepage**: Configurada para GitHub Pages
-- **scripts de deploy**: Automatizados con gh-pages
-- **dependencias**: Todas las librerías necesarias incluidas
-
+- El proyecto está preparado para desplegarse como sitio estático en Vercel.
+- Cuando Vercel asigne el dominio definitivo, agregarlo como `site` en `astro.config.mjs` para generar canonical y metadatos absolutos.

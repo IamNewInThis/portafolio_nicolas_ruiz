@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Metrics from "../components/Metrics.astro";
+import Cases from "../components/Cases.astro";
+import AboutStack from "../components/AboutStack.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <Navbar />
+  <main class="mx-auto w-full max-w-container-max px-margin-mobile pb-section-gap pt-20 md:px-gutter">
+    <Hero />
+    <Metrics />
+    <Cases />
+    <AboutStack />
+  </main>
+  <Footer />
+</Layout>

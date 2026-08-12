@@ -1,0 +1,131 @@
+---
+import type { CaseStudy } from "../data/cases";
+
+interface Props {
+  case: CaseStudy;
+}
+
+const { case: estudio } = Astro.props;
+---
+
+<a
+  href={`/proyectos/${estudio.slug}`}
+  class="tech-card group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-lg"
+  aria-label={`Ver proyecto: ${estudio.title}`}
+>
+  <div class="z-10 flex items-center justify-between border-b border-outline-variant bg-surface-container-high p-4">
+    <span class="font-label-caps text-label-caps text-xs uppercase tracking-wider text-secondary">
+      {estudio.tag}
+    </span>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      class="text-outline-variant transition-colors group-hover:text-primary"
+      aria-hidden="true"
+    >
+      <path d="M7 17L17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  </div>
+
+  <div class="relative z-10 flex flex-grow flex-col gap-4 p-8">
+    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">{estudio.title}</h3>
+    <p class="font-body-md text-body-md mb-4 text-on-surface-variant">{estudio.summary}</p>
+    <span class="mt-auto inline-flex items-center gap-1 pb-4 text-sm font-medium text-primary group-hover:underline">
+      Ver proyecto
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </span>
+
+    <div class="mt-auto flex h-48 w-full items-end justify-center overflow-hidden pt-2">
+      {estudio.visual.kind === "image" && (
+        <img
+          src={estudio.visual.src}
+          alt={estudio.visual.alt}
+          class="h-full w-full rounded-t-lg border border-b-0 border-l border-r border-outline-variant object-cover object-top opacity-80 transition-opacity group-hover:opacity-100"
+          loading="lazy"
+        />
+      )}
+
+      {estudio.visual.kind === "diagram" && (
+        <div class="nested-code font-code-sm text-code-sm relative flex h-48 items-center justify-center overflow-hidden text-outline transition-colors group-hover:border-primary">
+          <div class="relative z-10 flex flex-col items-center gap-2">
+            <div class="flex gap-2">
+              <span class="rounded border border-outline-variant bg-surface px-2 py-1 text-[10px]">MCP Server</span>
+              <span class="rounded border border-outline-variant bg-surface px-2 py-1 text-[10px]">Supabase Edge</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M19 12l-7 7-7-7" />
+            </svg>
+            <span class="rounded border border-primary bg-surface-container-lowest px-2 py-1 text-[10px] text-primary">
+              Agent Orchestrator
+            </span>
+          </div>
+        </div>
+      )}
+
+      {estudio.visual.kind === "code" && (
+        <div class="nested-code font-code-sm text-code-sm flex h-48 w-full flex-col gap-2 overflow-hidden p-4 text-outline transition-colors group-hover:border-primary">
+          {estudio.visual.lines.map((line, i) => (
+            <div class={i === 0 ? "mb-2 flex justify-between border-b border-outline-variant pb-2 text-[10px] tracking-widest" : "pl-2"}>
+              {line}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {estudio.visual.kind === "flow" && (
+        <div class="nested-code font-code-sm text-code-sm flex h-48 w-full flex-col items-center justify-center gap-4 overflow-hidden px-4 text-outline transition-colors group-hover:border-primary">
+          <div class="flex w-full items-center justify-between">
+            <div class="w-24 rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-center text-xs text-on-surface">
+              Shopify<br /><span class="text-[10px] text-outline">Webhooks</span>
+            </div>
+            <div class="flex flex-1 flex-col items-center">
+              <span class="mb-1 text-[10px] text-outline">Payload JSON</span>
+              <div class="relative h-px w-full bg-outline-variant">
+                <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface-container-lowest px-1 text-sm text-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 12a9 9 0 0 1-15.6 6.36" />
+                    <path d="M21 12H3" />
+                    <path d="M3 12a9 9 0 0 1 15.6-6.36" />
+                  </svg>
+                </span>
+              </div>
+              <span class="mt-1 text-[10px] text-outline">XML-RPC</span>
+            </div>
+            <div class="w-24 rounded border border-outline-variant bg-surface-container-low px-3 py-2 text-center text-xs text-on-surface">
+              Odoo<br /><span class="text-[10px] text-outline">Models</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {estudio.visual.kind === "picada" && (
+        <div class="nested-code font-code-sm text-code-sm flex h-48 w-full flex-col items-center justify-center gap-5 overflow-hidden px-5 text-outline transition-colors group-hover:border-primary">
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="rounded border border-outline-variant bg-surface-container-low px-3 py-3 text-center text-xs text-on-surface">
+              MAPA<br /><span class="text-[10px] text-outline">Lugares</span>
+            </span>
+            <span class="text-primary">→</span>
+            <span class="rounded border border-primary bg-surface-container-low px-3 py-3 text-center text-xs text-on-surface">
+              FEED<br /><span class="text-[10px] text-outline">Comunidad</span>
+            </span>
+            <span class="text-primary">→</span>
+            <span class="rounded border border-outline-variant bg-surface-container-low px-3 py-3 text-center text-xs text-on-surface">
+              LOCAL<br /><span class="text-[10px] text-outline">Detalle</span>
+            </span>
+          </div>
+          <span class="rounded border border-outline-variant px-3 py-2 text-[10px] tracking-widest text-secondary">
+            DESCUBRIR · COMPARTIR · GUARDAR
+          </span>
+        </div>
+      )}
+    </div>
+  </div>
+</a>

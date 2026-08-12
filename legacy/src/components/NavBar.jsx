@@ -48,7 +48,7 @@ export default function NavBar() {
               }
               onClick={() => onUpdateActiveLink("home")}
             >
-              Home
+              Inicio
             </Nav.Link>
             <Nav.Link
               as={location.pathname === "/" ? ScrollLink : Link}
@@ -60,7 +60,7 @@ export default function NavBar() {
               }
               onClick={() => onUpdateActiveLink("skills")}
             >
-              Skills
+              Habilidades
             </Nav.Link>
             <Nav.Link
               as={location.pathname === "/" ? ScrollLink : Link}
@@ -72,7 +72,7 @@ export default function NavBar() {
               }
               onClick={() => onUpdateActiveLink("projects")}
             >
-              Projects
+              Proyectos
             </Nav.Link>
           </Nav>
           {/* Redes sociales y botón dentro del Collapse */}
@@ -92,9 +92,14 @@ export default function NavBar() {
               >
                 <img src={navIcon2} alt="" />
               </a>
-              <button className="vdd" onClick={() => console.log("connect")}>
-                <span>Let's Connect</span>
-              </button>
+              <a
+                className="vdd"
+                href="https://www.linkedin.com/in/nicolas-ruiz-037aa5222/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Contáctame</span>
+              </a>
             </div>
           </span>
         </Navbar.Collapse>

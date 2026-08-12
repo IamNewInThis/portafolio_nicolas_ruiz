@@ -1,0 +1,45 @@
+---
+import { techGroups } from "../data/site";
+---
+
+<section
+  id="sobre-mi"
+  class="grid grid-cols-1 gap-12 border-t border-outline-variant py-section-gap md:grid-cols-12"
+>
+  <div class="md:col-span-5">
+    <h2 class="font-headline-lg text-headline-lg mb-6">Enfoque de Ingeniería</h2>
+    <div class="font-body-md text-body-md flex flex-col gap-4 leading-relaxed text-on-surface-variant">
+      <p>
+        Mi enfoque se centra en resolver problemas complejos mediante arquitecturas robustas y
+        código mantenible. Creo en la construcción de productos que no solo funcionen, sino que
+        escalen eficientemente y proporcionen valor medible.
+      </p>
+      <p>
+        Combino una profunda experiencia en desarrollo backend e integración de sistemas
+        empresariales (ERP) con las últimas innovaciones en Inteligencia Artificial aplicada,
+        creando puentes entre la lógica de negocio tradicional y las capacidades de los LLMs.
+      </p>
+    </div>
+  </div>
+
+  <div id="tecnologias" class="flex flex-col gap-8 md:col-span-6 md:col-start-7">
+    {
+      techGroups.map((group) => (
+        <div>
+          <h3 class="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2 text-on-surface">
+            {group.title}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {
+              group.items.map((tech) => (
+                <span class="font-code-sm rounded border border-outline-variant bg-surface-container-high px-3 py-1 text-xs text-secondary">
+                  {tech}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

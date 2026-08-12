@@ -10,7 +10,7 @@ export const Banner = () => {
   const [delta, setDelta] = useState(300 - Math.random() * 100);
 
   useEffect(() => {
-    const toRotate = [ "Desarrollador WEB", "Desarrollador Movil", "Desarrollador Odoo" ];
+    const toRotate = [ "Desarrollador Fullstack", "Integraciones con Odoo", "Soluciones de IA aplicada" ];
     const period = 2000;
 
     const tick = () => {
@@ -49,10 +49,10 @@ export const Banner = () => {
             <TrackVisibility>
               {({ isVisible }) =>
               <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                <span className="tagline">Bienvenid@ a mi Portafolio</span>
-                <h1>{`Hola! Soy Nicolas`} <span className="txt-rotate" dataPeriod="1000" data-rotate='[ "Desarrollador WEB", "Desarrollador Movil","Desarrollador Odoo" ]'><span className="wrap">{text}</span></span></h1>
+                <span className="tagline">Portafolio profesional</span>
+                <h1>{`Hola, soy Nicolás`} <span className="txt-rotate" dataPeriod="1000" data-rotate='[ "Desarrollador Fullstack", "Integraciones con Odoo", "Soluciones de IA aplicada" ]'><span className="wrap">{text}</span></span></h1>
                   <p>
-                  Soy un desarrollador creativo. Mi enfoque se centra en el desarrollo web, móvil y la integración de modulos con Odoo. Siempre busco nuevos desafíos para mejorar mis habilidades y contribuir al éxito de los proyectos en los que participo.
+                  Soy un desarrollador Fullstack que trabaja desde la arquitectura hasta el despliegue: construyo productos, integraciones empresariales con Odoo y soluciones de IA aplicada. Mi foco está en resolver problemas reales y aportar valor medible a cada proyecto.
                   </p>
               </div>}
             </TrackVisibility>

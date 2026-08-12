@@ -1,0 +1,152 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import { cases } from "../../data/cases";
+
+export function getStaticPaths() {
+  return cases.map((estudio) => ({
+    params: { slug: estudio.slug },
+    props: { estudio },
+  }));
+}
+
+const { estudio } = Astro.props;
+const pageTitle = `${estudio.title} — Nicolás Ruiz`;
+---
+
+<Layout title={pageTitle} description={estudio.summary}>
+  <Navbar />
+  <main class="mx-auto w-full max-w-container-max px-margin-mobile pb-section-gap pt-20 md:px-gutter">
+    <nav class="mb-8 flex items-center gap-2 text-sm text-on-surface-variant">
+      <a href="/" class="transition-colors hover:text-primary">Inicio</a>
+      <span>/</span>
+      <a href="/#proyectos" class="transition-colors hover:text-primary">Proyectos</a>
+      <span>/</span>
+      <span class="text-on-surface">{estudio.title}</span>
+    </nav>
+
+    <header class="mb-12 max-w-3xl">
+      <span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">
+        {estudio.tag}
+      </span>
+      <h1 class="font-display-lg text-display-lg mt-3 text-on-surface">{estudio.title}</h1>
+      <p class="font-body-md text-body-md mt-6 text-on-surface-variant">{estudio.summary}</p>
+    </header>
+
+    {estudio.visual.kind === "image" && (
+      <figure class="mb-12 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-low">
+        <img src={estudio.visual.src} alt={estudio.visual.alt} class="max-h-[38rem] w-full object-cover object-center" />
+        <figcaption class="border-t border-outline-variant px-5 py-3 font-label-caps text-label-caps text-on-surface-variant">
+          Vista general del producto
+        </figcaption>
+      </figure>
+    )}
+
+    {
+      estudio.problem === "" && estudio.role === "" && estudio.solution === "" && estudio.results.length === 0 ? (
+        <div class="tech-card rounded-lg p-8">
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            El detalle del proyecto (problema, rol, decisiones y resultado) está en preparación. Mientras
+            tanto puedes revisar el resumen y las tecnologías involucradas.
+          </p>
+        </div>
+      ) : (
+        <div class="flex flex-col gap-12">
+          {estudio.problem && (
+            <section>
+              <h2 class="font-headline-lg text-headline-lg mb-4">Problema</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">{estudio.problem}</p>
+            </section>
+          )}
+          {estudio.role && (
+            <section>
+              <h2 class="font-headline-lg text-headline-lg mb-4">Rol</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">{estudio.role}</p>
+            </section>
+          )}
+          {estudio.solution && (
+            <section>
+              <h2 class="font-headline-lg text-headline-lg mb-4">Solución</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">{estudio.solution}</p>
+            </section>
+          )}
+          {estudio.results.length > 0 && (
+            <section>
+              <h2 class="font-headline-lg text-headline-lg mb-4">Resultados</h2>
+              <ul class="flex list-disc flex-col gap-2 pl-5 text-on-surface-variant">
+                {estudio.results.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )
+    }
+
+    {estudio.gallery && estudio.gallery.length > 0 && (
+      <section class="mt-16 border-t border-outline-variant pt-12">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg">Pantallas del producto</h2>
+            <p class="font-body-md text-body-md mt-2 text-on-surface-variant">
+              Un recorrido visual por el flujo principal de Forja.
+            </p>
+          </div>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">
+            {estudio.gallery.length.toString().padStart(2, "0")} VISTAS
+          </span>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {estudio.gallery.map((item) => (
+            <figure class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-low">
+              <img src={item.src} alt={item.alt} loading="lazy" class="aspect-[9/16] w-full object-cover object-top" />
+              <figcaption class="border-t border-outline-variant px-4 py-3 font-label-caps text-label-caps leading-relaxed text-on-surface-variant">
+                {item.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-12">
+      <h2 class="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2 text-on-surface">
+        Tecnologías
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        {
+          estudio.stack.map((tech) => (
+            <span class="font-code-sm rounded border border-outline-variant bg-surface-container-high px-3 py-1 text-xs text-secondary">
+              {tech}
+            </span>
+          ))
+        }
+      </div>
+    </section>
+
+    {estudio.technologyGroups && estudio.technologyGroups.length > 0 && (
+      <section class="mt-12 border-t border-outline-variant pt-12">
+        <h2 class="font-headline-lg text-headline-lg mb-8">Tecnologías por superficie</h2>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {estudio.technologyGroups.map((group) => (
+            <div>
+              <h3 class="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2 text-on-surface">
+                {group.title}
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {group.items.map((tech) => (
+                  <span class="font-code-sm rounded border border-outline-variant bg-surface-container-high px-3 py-1 text-xs text-secondary">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
+</Layout>

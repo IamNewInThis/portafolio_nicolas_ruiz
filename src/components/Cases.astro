@@ -1,0 +1,18 @@
+---
+import { cases } from "../data/cases";
+import CaseCard from "./CaseCard.astro";
+---
+
+<section id="proyectos" class="py-section-gap">
+  <div class="mb-12">
+    <h2 class="font-headline-lg text-headline-lg mb-2">Proyectos destacados</h2>
+    <div class="h-1 w-12 bg-primary"></div>
+  </div>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {
+      cases.map((estudio) => (
+        <CaseCard case={estudio} />
+      ))
+    }
+  </div>
+</section>
