@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import cvFile from "../assets/CV_Nicolas_Ruiz_Fullstack_ES.pdf";
 ---
 
 <section class="flex flex-col items-start gap-12 border-b border-outline-variant py-24 md:flex-row md:py-32">
@@ -19,7 +20,8 @@ import { site } from "../data/site";
         Ver proyectos destacados
       </a>
       <a
-        href="#contacto"
+        href={cvFile}
+        download="CV_Nicolas_Ruiz_Fullstack_ES.pdf"
         class="btn-secondary-outline font-label-caps text-label-caps rounded px-6 py-3 uppercase tracking-widest transition-colors"
       >
         Descargar CV
