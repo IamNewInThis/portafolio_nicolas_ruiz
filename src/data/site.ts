@@ -3,7 +3,7 @@ export const site = {
   role: "Desarrollador Fullstack",
   location: "Chile",
   github: "https://github.com/IamNewInThis",
-  linkedin: "https://www.linkedin.com/in/nicolas-ruiz-037aa5222/",
+  linkedin: "https://www.linkedin.com/in/nicol%C3%A1s-allen-ruiz-037aa5222/",
   available: true,
 };
 

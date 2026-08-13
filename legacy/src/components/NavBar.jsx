@@ -81,7 +81,7 @@ export default function NavBar() {
               <a
                 target="_blank"
                 rel="noreferrer"
-                href="https://www.linkedin.com/in/nicolas-ruiz-037aa5222/"
+                href="https://www.linkedin.com/in/nicolás-allen-ruiz-037aa5222/"
               >
                 <img src={navIcon1} alt="" />
               </a>
@@ -94,7 +94,7 @@ export default function NavBar() {
               </a>
               <a
                 className="vdd"
-                href="https://www.linkedin.com/in/nicolas-ruiz-037aa5222/"
+                href="https://www.linkedin.com/in/nicolás-allen-ruiz-037aa5222/"
                 target="_blank"
                 rel="noreferrer"
               >

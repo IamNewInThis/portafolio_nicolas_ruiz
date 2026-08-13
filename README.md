@@ -16,7 +16,7 @@ Nota: pnpm se instaló a nivel de usuario (`~/.local/share/pnpm`); si el comando
 
 - `src/pages/index.astro` — portada (secciones: hero, métricas, proyectos, enfoque, stack, contacto).
 - `src/pages/proyectos/[slug].astro` — página de detalle por proyecto.
-- `src/data/cases.ts` — única fuente de datos de los proyectos destacados (Forja, Lumi y Picada App). Los contenidos se mantienen separados de los componentes.
+- `src/data/cases.ts` — única fuente de datos de los proyectos destacados (Forja, Lumi, Picada App, Nómina chilena en Odoo y PetCholito). Los contenidos se mantienen separados de los componentes.
 - `src/data/site.ts` — enlaces, métricas y stack agrupado por dominio.
 - `src/styles/global.css` — tema del diseño "Technical Archive" (tokens de color, tipografía y espaciado vía `@theme` de Tailwind v4, además de clases de componente). El nombre de cada token genera utilidades (p.ej. `--color-background` → `bg-background`, `--text-display-lg` → `text-display-lg`).
 - `Diseño Portafolio/inicio_v2/` — diseño de referencia: `DESIGN.md` (sistema) y `code.html` (mockup estático de la portada).
@@ -26,7 +26,7 @@ Nota: pnpm se instaló a nivel de usuario (`~/.local/share/pnpm`); si el comando
 
 - Sitio en español (`<html lang="es">`). No mezclar etiquetas EN/ES.
 - Todo el contenido de proyectos se mantiene en `src/data/cases.ts`; no duplicar datos en componentes.
-- Forja, Lumi y Picada App usan portadas locales; la portada de Picada está compuesta a partir de sus capturas reales.
+- Forja, Lumi, Picada App, Nómina chilena en Odoo y PetCholito usan portadas locales; las portadas compuestas parten de capturas reales o anonimizadas de cada producto.
 
 ## Despliegue en Vercel
 
