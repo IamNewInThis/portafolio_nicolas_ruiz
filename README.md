@@ -1,6 +1,6 @@
 # Portafolio Nicolás Ruiz
 
-Portafolio personal construido con **Astro** + **Tailwind CSS v4** (pnpm). Migración en curso desde la versión anterior en Create React App (respaldada en `legacy/`).
+Portafolio personal construido con **Astro** + **Tailwind CSS v4** (pnpm).
 
 ## Comandos
 
@@ -19,8 +19,6 @@ Nota: pnpm se instaló a nivel de usuario (`~/.local/share/pnpm`); si el comando
 - `src/data/cases.ts` — única fuente de datos de los proyectos destacados (Forja, Lumi, Picada App, Nómina chilena en Odoo y PetCholito). Los contenidos se mantienen separados de los componentes.
 - `src/data/site.ts` — enlaces, métricas y stack agrupado por dominio.
 - `src/styles/global.css` — tema del diseño "Technical Archive" (tokens de color, tipografía y espaciado vía `@theme` de Tailwind v4, además de clases de componente). El nombre de cada token genera utilidades (p.ej. `--color-background` → `bg-background`, `--text-display-lg` → `text-display-lg`).
-- `Diseño Portafolio/inicio_v2/` — diseño de referencia: `DESIGN.md` (sistema) y `code.html` (mockup estático de la portada).
-- `legacy/` — versión anterior en Create React App (no forma parte del build).
 
 ## Convenciones
 
